@@ -1,0 +1,12 @@
+{
+  "dataset": "synthetic-demo-v1",
+  "warning": "This validates the benchmark machinery and must not be presented as historical real-world accuracy.",
+  "cases": 8,
+  "true_positives": 4,
+  "false_positives": 0,
+  "true_negatives": 4,
+  "false_negatives": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "abstention_rate_on_clean": 1.0
+}

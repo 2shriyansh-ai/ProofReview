@@ -1,9 +1,8 @@
-__pycache__/
-*.py[cod]
-*.egg-info/
-.pytest_cache/
 .venv/
-.env
-artifacts/*.csv
-artifacts/*.json
-.streamlit/secrets.toml
+__pycache__/
+.pytest_cache/
+.proofreview/
+*.pyc
+dist/
+build/
+*.egg-info/

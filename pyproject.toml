@@ -1,31 +1,30 @@
 [build-system]
-requires = ["setuptools>=75"]
+requires = ["setuptools>=75", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "policylens"
+name = "proofreview"
 version = "0.1.0"
-description = "An evaluated RAG system for company-policy documents"
+description = "Evidence-backed agentic code reviewer"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-  "numpy>=2.0",
-  "pandas>=2.2",
-  "plotly>=5.24",
-  "streamlit>=1.40",
-  "PyMuPDF>=1.24",
+  "pydantic>=2.10,<3",
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.34,<1",
+  "openai>=2.0,<3",
+  "PyJWT[crypto]>=2.10,<3",
 ]
 
 [project.optional-dependencies]
-semantic = ["sentence-transformers>=3.3"]
-dev = ["pytest>=8.3"]
+dev = ["pytest>=8.3,<9", "httpx>=0.28,<1"]
 
 [project.scripts]
-policylens-evaluate = "policylens.evaluation:main"
+proofreview = "proofreview.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
 testpaths = ["tests"]
+addopts = "-q"

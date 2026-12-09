@@ -1,0 +1,11 @@
+[
+  {
+    "id": "timeout-case",
+    "repository": "C:/replace/with/fixture/repository",
+    "base": "BASE_SHA",
+    "head": "HEAD_SHA",
+    "expected_finding": true,
+    "expected_category": "reliability",
+    "expected_path": "client.py"
+  }
+]

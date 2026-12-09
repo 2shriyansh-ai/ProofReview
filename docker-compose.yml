@@ -1,0 +1,26 @@
+services:
+  api:
+    build: .
+    command: uvicorn proofreview.api:app --host 0.0.0.0 --port 8000
+    env_file: .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - proofreview-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  worker:
+    build: .
+    command: python -m proofreview.worker --data-dir /data
+    env_file: .env
+    volumes:
+      - proofreview-data:/data
+    restart: unless-stopped
+
+volumes:
+  proofreview-data:
