@@ -2,7 +2,9 @@
 
 ProofReview is an evidence-backed Python code reviewer. It compares two Git revisions, maps changed lines, gathers repository context, generates bounded candidate findings, challenges those candidates, and publishes only findings that meet explicit evidence thresholds.
 
-> This repository was formerly PolicyLens. The original PolicyLens code and history are preserved on the `archive/policylens-original` branch.
+**Interactive demo:** https://2shriyansh-ai.github.io/ProofReview/
+
+**Engineering case study:** https://2shriyansh-ai.github.io/ProofReview/case-study.html
 
 ## Quick start
 

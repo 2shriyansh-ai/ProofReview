@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Interactive demo of ProofReview, an evidence-backed agentic AI code reviewer.">
+  <title>ProofReview — Interactive Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#demo">Skip to demo</a>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="ProofReview home"><span class="mark">PR</span><span>ProofReview</span></a>
+    <nav aria-label="Primary navigation"><a href="#demo">Demo</a><a href="#architecture">Architecture</a><a href="case-study.html">Case study</a></nav>
+    <a class="button ghost" href="https://github.com/2shriyansh-ai/ProofReview">View source</a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="eyebrow"><span class="status-dot"></span> LIVE INTERACTIVE DEMO · NO API KEY</div>
+      <h1>Code review that has to<br><em>prove its claims.</em></h1>
+      <p class="lede">ProofReview maps findings to changed lines, gathers repository context, challenges every candidate, and publishes only evidence-backed defects.</p>
+      <div class="hero-actions"><a class="button primary" href="#demo">Try the reviewer</a><a class="text-link" href="case-study.html">Read the engineering case study</a></div>
+      <dl class="metrics" aria-label="Project metrics">
+        <div><dt>22</dt><dd>automated tests</dd></div><div><dt>5</dt><dd>high-signal checks</dd></div><div><dt>8/8</dt><dd>synthetic benchmark cases</dd></div><div><dt>0</dt><dd>false positives in demo set</dd></div>
+      </dl>
+    </section>
+    <section class="demo-section" id="demo">
+      <div class="section-heading"><div><span class="kicker">INTERACTIVE REVIEW</span><h2>Give the agents a changed Python file.</h2></div><p>This browser demo runs the same deterministic high-signal rules and publication thresholds as the Python backend. Choose a planted defect or edit the diff yourself.</p></div>
+      <div class="scenario-tabs" role="group" aria-label="Review examples"><button class="scenario active" data-case="timeout">Missing timeout</button><button class="scenario" data-case="sql">SQL injection</button><button class="scenario" data-case="shell">Shell injection</button><button class="scenario" data-case="clean">Clean change</button></div>
+      <div class="workspace">
+        <div class="editor-panel">
+          <div class="panel-bar"><span>payments/client.py</span><span class="pill">PYTHON DIFF</span></div>
+          <label class="sr-only" for="diffInput">Python diff</label><textarea id="diffInput" spellcheck="false"></textarea>
+          <div class="editor-footer"><span id="lineCount">0 changed lines</span><button class="button primary" id="reviewButton">Run agentic review</button></div>
+        </div>
+        <div class="results-panel" aria-live="polite">
+          <div class="panel-bar"><span>Review run</span><span class="pill idle" id="runStatus">READY</span></div>
+          <ol class="pipeline" id="pipeline">
+            <li><span>01</span><div><strong>Diff Mapper</strong><small>Pin new-side line locations</small></div></li><li><span>02</span><div><strong>Context Retriever</strong><small>Collect bounded repository evidence</small></div></li><li><span>03</span><div><strong>Candidate Agents</strong><small>Generate falsifiable defect claims</small></div></li><li><span>04</span><div><strong>Adversarial Verifier</strong><small>Reject weak, duplicate or misplaced claims</small></div></li>
+          </ol>
+          <div id="resultCard" class="result-card empty"><p>Run a review to see the evidence trail.</p></div>
+        </div>
+      </div>
+      <p class="honesty"><strong>Demo scope:</strong> client-side deterministic review for five Python patterns. The repository contains the complete FastAPI service, typed OpenAI provider, GitHub App boundary, durable jobs, benchmark runner, and audit artifacts.</p>
+    </section>
+    <section class="architecture" id="architecture">
+      <div class="section-heading"><div><span class="kicker">WHY IT IS DIFFERENT</span><h2>Generation is not publication.</h2></div><p>Most AI reviewers stop after producing a plausible comment. ProofReview separates candidate generation from deterministic verification.</p></div>
+      <div class="architecture-grid"><article><span>01</span><h3>Pin the diff</h3><p>Every finding must reference a real, commentable line on the changed side of a pinned revision.</p></article><article><span>02</span><h3>Demand evidence</h3><p>Claims include the triggering code, a falsifiable failure scenario, a fix direction and a regression test.</p></article><article><span>03</span><h3>Challenge claims</h3><p>An independent verifier applies confidence thresholds and rejects invalid, weak or duplicate findings.</p></article><article><span>04</span><h3>Abstain explicitly</h3><p>When evidence is insufficient, the correct result is zero findings—not a generic suggestion.</p></article></div>
+    </section>
+  </main>
+  <footer><div><strong>ProofReview</strong><p>Built by Shriyansh Tummala.</p></div><div><a href="case-study.html">Case study</a><a href="https://github.com/2shriyansh-ai/ProofReview">GitHub</a><a href="mailto:2shriyansh@gmail.com">Contact</a></div></footer>
+  <script src="app.js"></script>
+</body>
+</html>
